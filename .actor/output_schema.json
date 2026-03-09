@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Amazon Reviews Scraper Output",
+  "description": "Product reviews scraped from Amazon including ratings, review text, verified purchase status, helpful votes, images, and reviewer information.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Review Data",
+      "description": "Scraped Amazon product reviews with complete review data including ratings, text, images, verified purchase status, and helpful votes.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

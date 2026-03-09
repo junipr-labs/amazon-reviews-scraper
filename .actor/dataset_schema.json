@@ -1,0 +1,126 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "asin": {
+            "type": "string",
+            "title": "ASIN",
+            "description": "Amazon Standard Identification Number"
+        },
+        "productName": {
+            "type": "string",
+            "title": "Product Name",
+            "description": "Name of the product",
+            "nullable": true
+        },
+        "productUrl": {
+            "type": "string",
+            "title": "Product URL",
+            "description": "URL to the product page"
+        },
+        "productPrice": {
+            "type": "string",
+            "title": "Product Price",
+            "description": "Product price as displayed",
+            "nullable": true
+        },
+        "productOverallRating": {
+            "type": "number",
+            "title": "Overall Rating",
+            "description": "Product overall star rating",
+            "nullable": true
+        },
+        "productTotalReviews": {
+            "type": "number",
+            "title": "Total Reviews",
+            "description": "Total number of reviews",
+            "nullable": true
+        },
+        "reviewId": {
+            "type": "string",
+            "title": "Review ID",
+            "description": "Unique review identifier"
+        },
+        "reviewUrl": {
+            "type": "string",
+            "title": "Review URL",
+            "description": "Direct URL to the review"
+        },
+        "reviewerName": {
+            "type": "string",
+            "title": "Reviewer Name",
+            "description": "Name of the reviewer",
+            "nullable": true
+        },
+        "reviewerProfileUrl": {
+            "type": "string",
+            "title": "Reviewer Profile URL",
+            "description": "URL to the reviewer profile",
+            "nullable": true
+        },
+        "rating": {
+            "type": "number",
+            "title": "Rating",
+            "description": "Star rating given by the reviewer (1-5)",
+            "nullable": true
+        },
+        "title": {
+            "type": "string",
+            "title": "Review Title",
+            "description": "Title of the review"
+        },
+        "body": {
+            "type": "string",
+            "title": "Review Body",
+            "description": "Full text of the review"
+        },
+        "date": {
+            "type": "string",
+            "title": "Review Date",
+            "description": "Date of the review (YYYY-MM-DD)",
+            "nullable": true
+        },
+        "dateIso": {
+            "type": "string",
+            "title": "Review Date ISO",
+            "description": "ISO 8601 date of the review",
+            "nullable": true
+        },
+        "isVerifiedPurchase": {
+            "type": "boolean",
+            "title": "Verified Purchase",
+            "description": "Whether the reviewer purchased the product"
+        },
+        "helpfulVotes": {
+            "type": "number",
+            "title": "Helpful Votes",
+            "description": "Number of people who found the review helpful"
+        },
+        "images": {
+            "type": "array",
+            "title": "Review Images",
+            "description": "URLs of images attached to the review"
+        },
+        "variant": {
+            "type": "string",
+            "title": "Variant",
+            "description": "Product variant purchased",
+            "nullable": true
+        },
+        "countryReviewed": {
+            "type": "string",
+            "title": "Country Reviewed",
+            "description": "Country where the review was made",
+            "nullable": true
+        },
+        "marketplace": {
+            "type": "string",
+            "title": "Marketplace",
+            "description": "Amazon marketplace code (US, UK, DE, etc.)"
+        },
+        "scrapedAt": {
+            "type": "string",
+            "title": "Scraped At",
+            "description": "ISO 8601 timestamp when the review was scraped"
+        }
+    }
+}

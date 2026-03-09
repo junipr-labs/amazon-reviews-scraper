@@ -1,0 +1,114 @@
+{
+  "title": "Amazon Reviews Scraper Input",
+  "description": "Scrape Amazon product reviews by ASIN or product URL. Filter by star rating, date range, verified purchases, and keywords. Supports 12 Amazon marketplaces.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "asins": {
+      "title": "Product ASINs",
+      "description": "Amazon product ASINs to scrape reviews for (e.g. \"B0D5CRCWXC\"). 10-character alphanumeric identifiers found in Amazon product URLs.",
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["B0D5CRCWXC"],
+      "prefill": ["B0D5CRCWXC"],
+      "editor": "stringList"
+    },
+    "productUrls": {
+      "title": "Product URLs",
+      "description": "Direct Amazon product URLs. The ASIN will be extracted automatically from each URL. Use this instead of ASINs if you already have product links.",
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "editor": "stringList"
+    },
+    "maxReviews": {
+      "title": "Max Reviews Per Product",
+      "description": "Maximum number of reviews to extract per product. Amazon caps visible reviews at approximately 500.",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000,
+      "editor": "number"
+    },
+    "filterRating": {
+      "title": "Filter by Rating",
+      "description": "Filter reviews by star rating. Use 'positive' for 4-5 stars, 'critical' for 1-3 stars, or a specific star number.",
+      "type": "string",
+      "default": "all",
+      "enum": ["all", "5", "4", "3", "2", "1", "positive", "critical"],
+      "editor": "select"
+    },
+    "filterVerified": {
+      "title": "Verified Purchases Only",
+      "description": "Only extract reviews marked as verified purchases.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "sortBy": {
+      "title": "Sort By",
+      "description": "Sort order for reviews. 'recent' shows newest first, 'helpful' shows most helpful first.",
+      "type": "string",
+      "default": "recent",
+      "enum": ["recent", "helpful", "top_reviews"],
+      "editor": "select"
+    },
+    "dateFrom": {
+      "title": "Date From",
+      "description": "Only extract reviews after this date (YYYY-MM-DD format). Leave empty for no date filter.",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Date To",
+      "description": "Only extract reviews before this date (YYYY-MM-DD format). Leave empty for no date filter.",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "searchKeyword": {
+      "title": "Search Keyword",
+      "description": "Search within reviews for a specific keyword or phrase. Only reviews containing the keyword will be returned.",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "includeImages": {
+      "title": "Include Review Images",
+      "description": "Extract image URLs attached to reviews.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeProductInfo": {
+      "title": "Include Product Info",
+      "description": "Include product name, price, and overall rating in each review row.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "marketplace": {
+      "title": "Amazon Marketplace",
+      "description": "Amazon marketplace to scrape reviews from. Determines the Amazon domain used.",
+      "type": "string",
+      "default": "US",
+      "enum": ["US", "UK", "DE", "FR", "IT", "ES", "CA", "AU", "JP", "IN", "BR", "MX"],
+      "editor": "select"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Review language filter. Set to 'auto' to use the marketplace default language.",
+      "type": "string",
+      "default": "auto",
+      "editor": "textfield"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "description": "Residential proxy is required — Amazon blocks datacenter IPs aggressively. Defaults to Apify residential proxy (requires paid Apify plan). Free-plan users can provide their own residential proxy URL.",
+      "type": "object",
+      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] },
+      "editor": "proxy"
+    }
+  }
+}

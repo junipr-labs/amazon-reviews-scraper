@@ -1,0 +1,26 @@
+{
+  "name": "@junipr/amazon-reviews-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract Amazon product reviews with ratings, verified purchase status, helpful votes, images, and reviewer info. Filter by star rating, date, and keywords. Supports 12 Amazon marketplaces.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0",
+    "playwright": "^1.48.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}
